@@ -1,0 +1,11 @@
+mod main
+use std::env
+
+make main() {
+    var i: int = 1
+    var n: int = start env::args_len()
+    while (i < n) {
+        write start env::arg(i)
+        i = i + 1
+    }
+}

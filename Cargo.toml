@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/glitch_diag",
+    "crates/glitch_lexer",
+    "crates/glitch_ast",
+    "crates/glitch_parser",
+    "crates/glitch_hir",
+    "crates/glitch_sema",
+    "crates/glitch_llvm",
+    "crates/glitch_rt",
+    "crates/glitch_std",
+    "crates/glitch_cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.85"
+
+[workspace.dependencies]
+glitch_diag = { path = "crates/glitch_diag" }
+glitch_lexer = { path = "crates/glitch_lexer" }
+glitch_ast = { path = "crates/glitch_ast" }
+glitch_parser = { path = "crates/glitch_parser" }
+glitch_hir = { path = "crates/glitch_hir" }
+glitch_sema = { path = "crates/glitch_sema" }
+glitch_llvm = { path = "crates/glitch_llvm" }
+glitch_rt = { path = "crates/glitch_rt" }
+glitch_std = { path = "crates/glitch_std" }
+
+inkwell = { version = "0.11", features = ["llvm23-1-prefer-dynamic", "no-libffi-linking"] }
+clap = { version = "4.5", features = ["derive"] }
+unicode-ident = "1"
+libc = "0.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

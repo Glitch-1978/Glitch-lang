@@ -1,0 +1,11 @@
+[package]
+name = "glitch_parser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+glitch_diag.workspace = true
+glitch_lexer.workspace = true
+glitch_ast.workspace = true

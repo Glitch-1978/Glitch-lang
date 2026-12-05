@@ -1,0 +1,29 @@
+mod main
+
+use config
+use runner
+use report
+
+make main() {
+    write "Glitch Task Runner"
+    const app_name = "task_runner"
+    write "app: " + app_name
+
+    var count_text: str = read("How many tasks? ")
+    var count: int = count_text as int
+
+    var done: int = 0
+    for i in 1..count + 1 {
+        var name: str = read("task name: ")
+        var job = runner::Task { name: name, critical: i == 1 }
+        if (job.critical) then {
+            write "running critical task: " + job.name
+        } else {
+            write "running task: " + job.name
+        }
+        start runner::run_task(job)
+        done = done + 1
+    }
+
+    start report::print_report(done, start config::default_limit())
+}

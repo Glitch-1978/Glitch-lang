@@ -1,0 +1,15 @@
+mod main
+use std::env
+use std::fs
+use std::io
+
+make main() {
+    var n: int = start env::args_len()
+    if (n < 2) then {
+        start io::eprintln("usage: filecat <path>")
+        start env::exit(1)
+    }
+    var path: str = start env::arg(1)
+    var text: str = start fs::read_file(path)
+    write text
+}

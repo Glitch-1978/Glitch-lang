@@ -1,0 +1,11 @@
+mod report
+
+pub make print_report(done: int, limit: int) {
+    if (done > limit) then {
+        write "completed many tasks"
+    } else {
+        write "completed tasks"
+    }
+    write "done: " + done
+    write "limit: " + limit
+}

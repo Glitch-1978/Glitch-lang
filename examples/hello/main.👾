@@ -1,0 +1,8 @@
+mod main
+
+make main() {
+    write "hello from glitch"
+    var x: int = 2
+    var y: int = 40
+    write x + y
+}

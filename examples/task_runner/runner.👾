@@ -1,0 +1,10 @@
+mod runner
+
+pub struct Task {
+    name: str
+    critical: bool
+}
+
+pub make run_task(task: Task) {
+    write "-> " + task.name
+}

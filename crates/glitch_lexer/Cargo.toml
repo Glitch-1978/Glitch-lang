@@ -1,0 +1,10 @@
+[package]
+name = "glitch_lexer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+glitch_diag.workspace = true
+unicode-ident.workspace = true

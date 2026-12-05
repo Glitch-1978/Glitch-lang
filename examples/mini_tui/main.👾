@@ -1,0 +1,35 @@
+mod main
+use std::term
+use std::time
+use std::io
+
+make main() {
+    if (start term::is_tty() == false) then {
+        start io::println("mini_tui: run this in a real terminal")
+        return
+    }
+
+    start term::raw_mode(true)
+    start term::hide_cursor()
+    start term::clear()
+    start io::println("Glitch mini TUI (press q to quit)")
+
+    var running: bool = true
+    var ticks: int = 0
+    while (running) {
+        write "ticks: " + ticks
+        start time::sleep_ms(200)
+        ticks = ticks + 1
+        var key: int = start term::read_byte()
+        if (key == 113) then {
+            running = false
+        }
+        if (ticks > 20) then {
+            running = false
+        }
+    }
+
+    start term::show_cursor()
+    start term::raw_mode(false)
+    start io::println("bye")
+}

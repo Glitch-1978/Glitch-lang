@@ -1,0 +1,22 @@
+[package]
+name = "glitch_cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "glitch"
+path = "src/main.rs"
+
+[dependencies]
+glitch_diag.workspace = true
+glitch_lexer.workspace = true
+glitch_ast.workspace = true
+glitch_parser.workspace = true
+glitch_hir.workspace = true
+glitch_sema.workspace = true
+glitch_llvm.workspace = true
+glitch_rt.workspace = true
+glitch_std.workspace = true
+clap.workspace = true
